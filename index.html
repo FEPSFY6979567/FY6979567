@@ -4,12 +4,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     
-    <!-- Style for tables (Step 10) -->
+    <!-- Style for tables and layout -->
     <style>
       table {
         font-family: arial, sans-serif;
         border-collapse: collapse;
-        width: 80%; /* Increased from 30% so your 5-column Tier table fits nicely */
+        width: 80%;
       }
 
       td, th {
@@ -31,3 +31,126 @@
       }
     </style>
   </head>
+
+  <body style="background-color:#FFFFFF;margin-left:50px;">
+    <img src="WebBanner2026.png" alt="Banner" width="900" height="300">
+    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+    <h2>Student URN: 6969567</h2>
+    <hr>
+    <h2 style="font-family:calibri;"><b>Conference paper: Anti-Cheat Approaches in First-Person Shooter Video Games</b></h2>
+    <hr>
+
+    <!-- Table of contents -->
+    <table>
+      <tr>
+        <th><h3>Table of contents</h3></th>
+      </tr>
+      <tr>
+        <td><a href="#Abstract">Abstract</a></td>
+      </tr>
+      <tr>
+        <td><a href="#Introduction">Introduction</a></td>
+      </tr>
+      <tr>
+        <td><a href="#Analysis">Architectural Comparison and Privacy Trade-Offs</a></td>
+      </tr>
+      <tr>
+        <td><a href="#Conclusion">Conclusion</a></td>
+      </tr>
+      <tr>
+        <td><a href="#References">References</a></td>
+      </tr>
+    </table>
+    <hr>
+
+    <!-- Abstract -->
+    <h3 id="Abstract">Abstract</h3>
+    <p>
+      Cheating in online first-person shooter (FPS) games threatens fair play and competitive spirit of the players. Modern anti-cheat methods use deep system access (kernel-level) drivers to verify computer’s memory integrity and ideally prevent unauthorized intervention, but these raise serious privacy and security concerns because they act similarly to hidden malicious software called rootkits. But newer hardware cheats, such as Direct Memory Access (DMA) cards, can completely bypass checks on the player's computer leaving some cases of cheating unresolved. This article explores server-based machine learning anti-cheat systems and multi-layer processing anti-cheat systems. More ethical, server-based machine learning anti-cheat system, analyses player’s actions and timing data directly on game servers. Which potentially enables deep learning models to catch cheaters without the need for invasive access to the user's computer. But is this server-side processing effective enough to ban cheaters before they have already ruined tens of matches?
+    </p>
+
+    <!-- Introduction -->
+    <h3 id="Introduction">Introduction</h3>
+    <p>
+      Online competitive gaming, especially first-person shooter titles e.g. Valorant and Counter-Strike series, is a massive industry that relies heavily on fair play to protect its value. However, the rise of software cheats (such as mechanical and information assist cheats) alongside undetectable by standard approaches hardware cheats such as Direct Memory Access cards damage this fairness. To solve such issue developers responded by introducing anti-cheat software that is to be installed directly on players' computers with Ring 0 access which gives the highest level of permission within an operating system.
+    </p>
+    <p>
+      Although these kinds of software are very effective at monitoring computer memory integrity and preventing users from using software cheats to gain unfair advantage, they also bring some serious ethical and security concerns, as this kind of software operates similarly to hidden malicious programs called rootkits. In this article I analyse technical limits and privacy risks of kernel-level anti-cheats and compare them with adaptable, multi-layered machine learning anti-cheat systems.
+    </p>
+
+    <!-- Analysis and Discussion -->
+    <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
+    <p>
+      Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
+    </p>
+    <ul>
+      <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
+      <li><b>System Risks and Data Collection:</b> Requiring players to turn off basic Windows security protection (Windows’ memory integrity) leaves their computers open to security flaws and cyberattacks.</li>
+      <li><b>Gaps in Hardware Protection:</b> Even with full system access, kernel drivers still struggle to spot hardware cheats like DMA cards, which operate on a completely separate physical computer.</li>
+    </ul>
+    <p>
+      To avoid these privacy risks while still catching hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. A clear example of this is Valve Corporation's VACnet for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay. It looks at 140-shot sequences of player actions such as small adjustments in aiming angle (pitch and yaw are the parameters used in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
+    </p>
+    <p>
+      Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
+    </p>
+
+    <p><b>Table 1: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
+    <table>
+      <tr>
+        <th>Layer</th>
+        <th>Where it runs</th>
+        <th>Method</th>
+        <th>Input</th>
+        <th>Output</th>
+      </tr>
+      <tr>
+        <td>Tier 1</td>
+        <td>Client’s computer</td>
+        <td>Lightweight deep learning algorithm</td>
+        <td>Live game session data log</td>
+        <td>Any suspicion forwards the case data to the next tier.</td>
+      </tr>
+      <tr>
+        <td>Tier 2</td>
+        <td>Developer’s remote server</td>
+        <td>Heavy deep learning algorithm</td>
+        <td>Activity log from suspicious session, match replay file and account background.</td>
+        <td>More detailed analysis to accurately confirm cheating</td>
+      </tr>
+      <tr>
+        <td>Tier 3</td>
+        <td>Developer authorised human review on their client</td>
+        <td>Expert or Community Jury e.g. Overwatch or developer</td>
+        <td>Match replay of cases with low trust scores from tier 2 analysis</td>
+        <td>Final decision</td>
+      </tr>
+    </table>
+
+    <p>
+      By running heavy AI models on company servers rather than player computers, developers can achieve high detection accuracy without putting personal data or computer safety at risk. Furthermore, as demonstrated in presentations on VACnet, neural networks training on large amounts of gameplay data leads to conviction rates above 80–90%.
+    </p>
+
+    <!-- Conclusion -->
+    <h3 id="Conclusion">Conclusion</h3>
+    <p>
+      This article is very relevant to me personally as I have spent over 3000 hours playing FPS games reaching top 5 percent of European players on Faceit in Counter-Strike 2. For me, giving up my privacy for fair and competitive environment was well worth it given the time I have invested in this discipline, but it is important to recognise that some players are just trying to have fun playing fair matches without sacrificing privacy and integrity of their personal computer’s memory. In the end kernel-level drivers invade client-side computer, they introduce severe privacy vulnerabilities and exhibit rootkit-like properties. Furthermore, they fail to provide a complete solution against hardware-based DMA cheats. On the other hand, multi-tier server-side anti-cheat approaches utilise statistical feature extraction and deep learning models to maintain competitive integrity while respecting user privacy, but they aren’t magical solution and still to this day tens and hundreds of matches are ruined daily due to unfair advantage gained via software or hardware cheats.
+    </p>
+
+    <!-- References -->
+    <hr>
+    <h3 id="References">References</h3>
+    <p>
+      Dorner, C. &amp; Klausner, L. D. (2024) ‘If It Looks Like a Rootkit and Deceives Like a Rootkit: A Critical Examination of Kernel-Level Anti-Cheat Systems’, in <i>International Conference on Availability, Reliability and Security (ARES)</i>. [Online]. 30 July 2024 New York, NY, USA: ACM. pp. 1–11. Available at: <a href="https://doi.org/10.1145/3664476.3670433">https://doi.org/10.1145/3664476.3670433</a> (Accessed: 24 October 2026)
+    </p>
+    <p>
+      GDC Festival of Gaming (2020) <i>Robocalypse Now: Using Deep Learning to Combat Cheating in Counter-Strike: Global Offensive</i>. Available at: <a href="https://www.youtube.com/watch?v=kTiP0zKF9bc">https://www.youtube.com/watch?v=kTiP0zKF9bc</a> (Accessed: 24 October 2026)
+    </p>
+    <p>
+      Kelly Ma. (2025). A New Multi-Tier Anti-Cheat Approach in Online First Person Shooter (FPS) Games. <i>National High School Journal of Science</i>. Available at: <a href="https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/">https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/</a> (Accessed: 25 October 2026)
+    </p>
+    <p>
+      Pears, R. &amp; Shields, G. J. (2022) <i>Cite them right: the essential referencing guide</i>. 12th edition. London: Bloomsbury Academic. (Accessed: 24 October 2026)
+    </p>
+  </body>
+</html>
