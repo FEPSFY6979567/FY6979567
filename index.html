@@ -16,69 +16,71 @@
         padding: 0;
       }
 
-      /* Centred modern article container */
+      /* Centred modern article container optimised for 1440p screens */
       .article-container {
-        width: 72%;
-        margin: 35px auto;
-        padding: 45px 55px;
+        width: 82%;
+        max-width: 1150px;
+        margin: 40px auto;
+        padding: 55px 65px;
       }
 
       /* Headings hierarchy */
       h1 {
         font-family: 'Segoe UI', Arial, sans-serif;
-        font-size: 26px;
+        font-size: 32px;
         color: #1b365d;
-        margin-top: 20px;
-        margin-bottom: 5px;
+        margin-top: 24px;
+        margin-bottom: 6px;
       }
 
       h2 {
         font-family: 'Segoe UI', Arial, sans-serif;
-        font-size: 18px;
+        font-size: 22px;
         color: #4a5568;
         margin-top: 0;
       }
 
       .paper-title {
         font-family: calibri, 'Segoe UI', sans-serif;
-        font-size: 28px;
+        font-size: 34px;
         color: #1b365d;
-        margin: 15px 0;
+        margin: 18px 0;
       }
 
       h3 {
         font-family: 'Segoe UI', Arial, sans-serif;
-        font-size: 22px;
+        font-size: 26px;
         color: #1b365d;
         border-bottom: 2px solid #e2e8f0;
-        padding-bottom: 6px;
-        margin-top: 35px;
-        margin-bottom: 15px;
+        padding-bottom: 8px;
+        margin-top: 42px;
+        margin-bottom: 18px;
       }
 
-      /* Comfortable body text readability */
+      /* Large, comfortable body text for 27-inch 1440p readability */
       p, li {
-        font-size: 16px;
+        font-size: 20px;
+        line-height: 1.65;
         text-align: left;
-        margin-bottom: 14px;
+        margin-bottom: 18px;
       }
 
       ul {
-        margin-bottom: 18px;
+        margin-bottom: 22px;
       }
 
       hr {
         border: 0;
         border-top: 1px solid #cbd5e0;
-        margin: 25px 0;
+        margin: 28px 0;
       }
 
       /* Callout box for Abstract */
       .abstract-box {
         background-color: #f8fafc;
-        border-left: 4px solid #1b365d;
-        padding: 16px 22px;
-        margin: 20px 0;
+        border-left: 5px solid #1b365d;
+        padding: 20px 26px;
+        margin: 24px 0;
       }
 
       /* Table styling (Lab H2 LO 2.2 & 2.3) */
@@ -86,14 +88,14 @@
         font-family: 'Segoe UI', Arial, sans-serif;
         border-collapse: collapse;
         width: 100%;
-        margin: 20px 0;
-        font-size: 15px;
+        margin: 24px 0;
+        font-size: 18px;
       }
 
       td, th {
         border: 1px solid #cbd5e0;
         text-align: left;
-        padding: 12px 14px;
+        padding: 14px 16px;
       }
 
       th {
@@ -107,7 +109,7 @@
 
       /* Table of Contents specific styling */
       table.toc-table {
-        width: 55%;
+        width: 60%;
       }
 
       table.toc-table th h3 {
@@ -115,7 +117,7 @@
         border-bottom: none;
         margin: 0;
         padding: 0;
-        font-size: 18px;
+        font-size: 22px;
       }
 
       a {
@@ -126,13 +128,14 @@
       .chart-box {
         border: 1px solid #cbd5e0;
         background-color: #ffffff;
-        padding: 15px;
-        margin: 25px 0;
+        padding: 18px;
+        margin: 30px 0;
       }
 
       /* Reference list spacing */
       .references p {
-        font-size: 14px;
+        font-size: 17px;
+        line-height: 1.6;
         color: #4a5568;
       }
 
@@ -141,9 +144,9 @@
         background-color: #1b365d;
         color: #ffffff;
         border: none;
-        padding: 10px 20px;
-        font-size: 14px;
-        margin-top: 10px;
+        padding: 12px 24px;
+        font-size: 17px;
+        margin-top: 12px;
       }
 
       p.ex1 {
@@ -219,7 +222,7 @@
 
       <!-- Google Chart (Visualising Dorner & Klausner, 2024, Table 1) -->
       <div class="chart-box">
-        <div id="chart_div" style="width: 100%; height: 380px;"></div>
+        <div id="chart_div" style="width: 100%; height: 440px;"></div>
       </div>
 
       <div id="Analysis_InText_2">
@@ -230,7 +233,7 @@
           Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
         </p>
 
-        <p style="margin-bottom: 6px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
+        <p style="margin-bottom: 8px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
         <table>
           <tr>
             <th>Layer</th>
@@ -295,9 +298,9 @@
       <!-- //////////////////////////////////////////////////////////////////////////////// -->
       <!-- /////////////////////// Word Count & Timestamp Footer ////////////////////////// -->
       <!-- //////////////////////////////////////////////////////////////////////////////// -->
-      <div class="w3-panel w3-light-grey w3-padding-16" style="margin-top: 35px; text-align: center;">
-        <p id="totalWordCount" style="text-align: center; font-weight: bold; margin-bottom: 6px;"></p>
-        <div id="last-updated" style="font-size: 14px; color: #4a5568; margin-bottom: 10px;">Loading last update time...</div>
+      <div class="w3-panel w3-light-grey w3-padding-24" style="margin-top: 40px; text-align: center;">
+        <p id="totalWordCount" style="text-align: center; font-weight: bold; font-size: 19px; margin-bottom: 8px;"></p>
+        <div id="last-updated" style="font-size: 17px; color: #4a5568; margin-bottom: 12px;">Loading last update time...</div>
         <button onclick="verifyLastUpdatedTime()" class="verify-btn w3-button">
           Verify Last Modified Time
         </button>
@@ -324,9 +327,19 @@
 
         var options = {
           title: 'Table 1: Rootkit Characteristics Comparison (Dorner & Klausner, 2024)',
-          titleTextStyle: { color: '#1b365d', fontSize: 15 },
-          hAxis: { title: 'Anti-Cheat / Reference System' },
-          vAxis: { title: 'Rootkit Traits Score (Max 7)', minValue: 0, maxValue: 7 },
+          titleTextStyle: { color: '#1b365d', fontSize: 18 },
+          hAxis: {
+            title: 'Anti-Cheat / Reference System',
+            titleTextStyle: { fontSize: 16 },
+            textStyle: { fontSize: 15 }
+          },
+          vAxis: {
+            title: 'Rootkit Traits Score (Max 7)',
+            minValue: 0,
+            maxValue: 7,
+            titleTextStyle: { fontSize: 16 },
+            textStyle: { fontSize: 15 }
+          },
           colors: ['#1b365d'],
           legend: 'none'
         };
