@@ -7,175 +7,302 @@
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     
     <style>
+      /* Page background and base typography */
+      body {
+        background-color: #f0f2f5;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #2d3748;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Centred modern article container */
+      .article-container {
+        width: 72%;
+        margin: 35px auto;
+        padding: 45px 55px;
+      }
+
+      /* Headings hierarchy */
+      h1 {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 26px;
+        color: #1b365d;
+        margin-top: 20px;
+        margin-bottom: 5px;
+      }
+
+      h2 {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 18px;
+        color: #4a5568;
+        margin-top: 0;
+      }
+
+      .paper-title {
+        font-family: calibri, 'Segoe UI', sans-serif;
+        font-size: 28px;
+        color: #1b365d;
+        margin: 15px 0;
+      }
+
+      h3 {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 22px;
+        color: #1b365d;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 6px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+      }
+
+      /* Comfortable body text readability */
+      p, li {
+        font-size: 16px;
+        text-align: left;
+        margin-bottom: 14px;
+      }
+
+      ul {
+        margin-bottom: 18px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid #cbd5e0;
+        margin: 25px 0;
+      }
+
+      /* Callout box for Abstract */
+      .abstract-box {
+        background-color: #f8fafc;
+        border-left: 4px solid #1b365d;
+        padding: 16px 22px;
+        margin: 20px 0;
+      }
+
+      /* Table styling (Lab H2 LO 2.2 & 2.3) */
       table {
-        font-family: arial, sans-serif;
+        font-family: 'Segoe UI', Arial, sans-serif;
         border-collapse: collapse;
-        width: 80%;
+        width: 100%;
+        margin: 20px 0;
+        font-size: 15px;
       }
 
       td, th {
-        border: 1px solid #dddddd;
+        border: 1px solid #cbd5e0;
         text-align: left;
-        padding: 8px;
+        padding: 12px 14px;
+      }
+
+      th {
+        background-color: #1b365d;
+        color: #ffffff;
       }
 
       tr:nth-child(even) {
-        background-color: #dddddd;
+        background-color: #f8fafc;
       }
-      
+
+      /* Table of Contents specific styling */
+      table.toc-table {
+        width: 55%;
+      }
+
+      table.toc-table th h3 {
+        color: #ffffff;
+        border-bottom: none;
+        margin: 0;
+        padding: 0;
+        font-size: 18px;
+      }
+
+      a {
+        color: #1b365d;
+      }
+
+      /* Chart wrapper */
+      .chart-box {
+        border: 1px solid #cbd5e0;
+        background-color: #ffffff;
+        padding: 15px;
+        margin: 25px 0;
+      }
+
+      /* Reference list spacing */
+      .references p {
+        font-size: 14px;
+        color: #4a5568;
+      }
+
+      /* Verification button styling */
+      .verify-btn {
+        background-color: #1b365d;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
       p.ex1 {
         margin-left: 250px;
       }
-      
+
       .mySlides {
         display: none;
       }
     </style>
   </head>
 
-  <body style="background-color:#FFFFFF;margin-left:50px;">
-    <img src="WebBanner2026.png" alt="Banner" width="900" height="300">
-    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
-    <h2>Student URN: 6979567</h2>
-    <hr>
-    <h2 style="font-family:calibri;"><b>Conference paper: Anti-Cheat Approaches in First-Person Shooter Video Games</b></h2>
-    <hr>
+  <body>
+    <div class="article-container w3-white w3-card-4">
+      <!-- University Banner & Header -->
+      <img src="WebBanner2026.png" alt="Banner" style="width: 100%; height: auto;">
+      <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+      <h2>Student URN: 6979567</h2>
+      <hr>
+      <h2 class="paper-title"><b>Conference paper: Anti-Cheat Approaches in First-Person Shooter Video Games</b></h2>
+      <hr>
 
-    <!-- Table of contents -->
-    <table>
-      <tr>
-        <th><h3>Table of contents</h3></th>
-      </tr>
-      <tr>
-        <td><a href="#Abstract">Abstract</a></td>
-      </tr>
-      <tr>
-        <td><a href="#Introduction">Introduction</a></td>
-      </tr>
-      <tr>
-        <td><a href="#Analysis">Architectural Comparison and Privacy Trade-Offs</a></td>
-      </tr>
-      <tr>
-        <td><a href="#Conclusion">Conclusion</a></td>
-      </tr>
-      <tr>
-        <td><a href="#References">References</a></td>
-      </tr>
-    </table>
-    <hr>
-
-    <!-- Abstract (Excluded from word count) -->
-    <h3 id="Abstract">Abstract</h3>
-    <p>
-      This article explores how cheating damages the identity of competitive gaming and different anti-cheat approaches from technical and ethical perspectives. Modern anti-cheat methods use deep system (kernel-level) access drivers to verify a computer’s memory integrity and prevent unauthorised intervention, but these raise privacy and security concerns because they act similarly to hidden malicious software called rootkits. Newer hardware cheats, such as Direct Memory Access (DMA) cards, can completely bypass checks on the player's computer, leaving some violators unpunished. More ethical, server-based machine learning systems analyse players’ actions and timing data accessed via game servers, which lets deep learning models catch cheaters without the need for invasive access to the user's computer. However, because these kinds of models require a lot of data and expert confirmations to produce valid verdicts, will this server-side processing be effective enough to ban cheaters before they ruin tens of matches?
-    </p>
-
-    <!-- Introduction -->
-    <h3 id="Introduction">Introduction</h3>
-    <div id="Introduction_InText">
-      <p>
-        Online competitive gaming, especially first-person shooter titles e.g. Valorant and Counter-Strike series, is a massive industry that relies heavily on fair play to protect its value. However, the rise of software cheats (that manipulate game memory, visuals, or inputs to grant unfair mechanical or informational advantages) alongside undetectable by standard approaches hardware cheating via Direct Memory Access cards (DMA), damages key concept of people competing under fair conditions. To solve this issue developers responded by introducing anti-cheat software that is to be installed directly on players' computers with Ring 0 access which gives the highest level of permission within an operating system. Although that kind of software is very effective at monitoring computer’s memory integrity and preventing users from using software cheats to gain unfair advantage, it operates similarly to hidden malicious programs called rootkits which gain ultimate access to all of private data stored on the pc, whether it is game files or family photos. Rootkits settle deep into a device's core software or hardware controls to give developer hidden, high-level access while faking system reports to stay invisible to users and security tools. In this article I analyse technical limits and privacy risks of kernel-level anti-cheats and compare them with adaptable, multi-layered machine learning anti-cheat systems.
-      </p>
-    </div>
-
-    <!-- Architectural Comparison and Privacy Trade-Offs -->
-    <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
-    <div id="Analysis_InText_1">
-      <p>
-        Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
-      </p>
-      <ul>
-        <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
-        <li><b>System Risks and Data Collection:</b> Requiring players to turn off basic Windows security protection (Windows’ memory integrity) leaves their computers open to security flaws and cyberattacks.</li>
-        <li><b>Gaps in Hardware Protection:</b> Even with full system access, kernel drivers still struggle to spot hardware cheats like DMA cards, which operate on a completely separate physical computer.</li>
-      </ul>
-    </div>
-
-    <!-- Google Chart (Visualising Dorner & Klausner, 2024, Table 1) -->
-    <div id="chart_div" style="width: 750px; height: 400px;"></div>
-
-    <div id="Analysis_InText_2">
-      <p>
-        To avoid these privacy risks and to gain ability to detect hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. An example of this is Valve Corporation's Valve Anti-Cheat Network (VACnet) for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay on the server. It looks at 140-shot sequences of player actions, such as small adjustments in vertical and horizontal aiming angles (pitch and yaw in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
-      </p>
-      <p>
-        Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
-      </p>
-
-      <p><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
-      <table>
+      <!-- Table of Contents -->
+      <table class="toc-table">
         <tr>
-          <th>Layer</th>
-          <th>Where it runs</th>
-          <th>Method</th>
-          <th>Input</th>
-          <th>Output</th>
+          <th><h3>Table of contents</h3></th>
         </tr>
         <tr>
-          <td>Tier 1</td>
-          <td>Client’s computer</td>
-          <td>Lightweight deep learning algorithm</td>
-          <td>Live game session data log</td>
-          <td>Any suspicion forwards the case data to the next tier.</td>
+          <td><a href="#Abstract">Abstract</a></td>
         </tr>
         <tr>
-          <td>Tier 2</td>
-          <td>Developer’s remote server</td>
-          <td>Heavy deep learning algorithm</td>
-          <td>Activity log from suspicious session, match replay file and account background.</td>
-          <td>More detailed analysis to accurately confirm cheating</td>
+          <td><a href="#Introduction">Introduction</a></td>
         </tr>
         <tr>
-          <td>Tier 3</td>
-          <td>Developer authorised human review on their client</td>
-          <td>Expert or Community Jury e.g. Overwatch or developer</td>
-          <td>Match replay of cases with low trust scores from tier 2 analysis</td>
-          <td>Final decision</td>
+          <td><a href="#Analysis">Architectural Comparison and Privacy Trade-Offs</a></td>
+        </tr>
+        <tr>
+          <td><a href="#Conclusion">Conclusion</a></td>
+        </tr>
+        <tr>
+          <td><a href="#References">References</a></td>
         </tr>
       </table>
 
-      <p>
-        By running heavy AI models on company servers rather than player computers, developers don’t have to adapt to varying computing resources available on the players’ machines and are able to achieve high detection accuracy. As demonstrated in a presentation on VACnet (GDC Festival of Gaming, 2020), over 80-95% of suspicious cases flagged by the neural network and sent to Overwatch resulted in confirmed bans, showing that the system rarely flags innocent players by mistake. However, unlike kernel drivers that can block known cheats the moment a player launches the game, server-side AI needs to gather a large enough sample of gameplay actions before it can produce a valid verdict that someone is cheating. Because of this delay, a cheater can still disrupt multiple matches before enough evidence builds up for a ban which depends on how advanced the cheat is.
-      </p>
+      <!-- Abstract (Excluded from word count) -->
+      <h3 id="Abstract">Abstract</h3>
+      <div class="abstract-box">
+        <p style="margin-bottom: 0;">
+          This article explores how cheating damages the identity of competitive gaming and different anti-cheat approaches from technical and ethical perspectives. Modern anti-cheat methods use deep system (kernel-level) access drivers to verify a computer’s memory integrity and prevent unauthorised intervention, but these raise privacy and security concerns because they act similarly to hidden malicious software called rootkits. Newer hardware cheats, such as Direct Memory Access (DMA) cards, can completely bypass checks on the player's computer, leaving some violators unpunished. More ethical, server-based machine learning systems analyse players’ actions and timing data accessed via game servers, which lets deep learning models catch cheaters without the need for invasive access to the user's computer. However, because these kinds of models require a lot of data and expert confirmations to produce valid verdicts, will this server-side processing be effective enough to ban cheaters before they ruin tens of matches?
+        </p>
+      </div>
+
+      <!-- Introduction -->
+      <h3 id="Introduction">Introduction</h3>
+      <div id="Introduction_InText">
+        <p>
+          Online competitive gaming, especially first-person shooter titles e.g. Valorant and Counter-Strike series, is a massive industry that relies heavily on fair play to protect its value. However, the rise of software cheats (that manipulate game memory, visuals, or inputs to grant unfair mechanical or informational advantages) alongside undetectable by standard approaches hardware cheating via Direct Memory Access cards (DMA), damages key concept of people competing under fair conditions. To solve this issue developers responded by introducing anti-cheat software that is to be installed directly on players' computers with Ring 0 access which gives the highest level of permission within an operating system. Although that kind of software is very effective at monitoring computer’s memory integrity and preventing users from using software cheats to gain unfair advantage, it operates similarly to hidden malicious programs called rootkits which gain ultimate access to all of private data stored on the pc, whether it is game files or family photos. Rootkits settle deep into a device's core software or hardware controls to give developer hidden, high-level access while faking system reports to stay invisible to users and security tools. In this article I analyse technical limits and privacy risks of kernel-level anti-cheats and compare them with adaptable, multi-layered machine learning anti-cheat systems.
+        </p>
+      </div>
+
+      <!-- Architectural Comparison and Privacy Trade-Offs -->
+      <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
+      <div id="Analysis_InText_1">
+        <p>
+          Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
+        </p>
+        <ul>
+          <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
+          <li><b>System Risks and Data Collection:</b> Requiring players to turn off basic Windows security protection (Windows’ memory integrity) leaves their computers open to security flaws and cyberattacks.</li>
+          <li><b>Gaps in Hardware Protection:</b> Even with full system access, kernel drivers still struggle to spot hardware cheats like DMA cards, which operate on a completely separate physical computer.</li>
+        </ul>
+      </div>
+
+      <!-- Google Chart (Visualising Dorner & Klausner, 2024, Table 1) -->
+      <div class="chart-box">
+        <div id="chart_div" style="width: 100%; height: 380px;"></div>
+      </div>
+
+      <div id="Analysis_InText_2">
+        <p>
+          To avoid these privacy risks and to gain ability to detect hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. An example of this is Valve Corporation's Valve Anti-Cheat Network (VACnet) for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay on the server. It looks at 140-shot sequences of player actions, such as small adjustments in vertical and horizontal aiming angles (pitch and yaw in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
+        </p>
+        <p>
+          Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
+        </p>
+
+        <p style="margin-bottom: 6px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
+        <table>
+          <tr>
+            <th>Layer</th>
+            <th>Where it runs</th>
+            <th>Method</th>
+            <th>Input</th>
+            <th>Output</th>
+          </tr>
+          <tr>
+            <td><b>Tier 1</b></td>
+            <td>Client’s computer</td>
+            <td>Lightweight deep learning algorithm</td>
+            <td>Live game session data log</td>
+            <td>Any suspicion forwards the case data to the next tier.</td>
+          </tr>
+          <tr>
+            <td><b>Tier 2</b></td>
+            <td>Developer’s remote server</td>
+            <td>Heavy deep learning algorithm</td>
+            <td>Activity log from suspicious session, match replay file and account background.</td>
+            <td>More detailed analysis to accurately confirm cheating</td>
+          </tr>
+          <tr>
+            <td><b>Tier 3</b></td>
+            <td>Developer authorised human review on their client</td>
+            <td>Expert or Community Jury e.g. Overwatch or developer</td>
+            <td>Match replay of cases with low trust scores from tier 2 analysis</td>
+            <td>Final decision</td>
+          </tr>
+        </table>
+
+        <p>
+          By running heavy AI models on company servers rather than player computers, developers don’t have to adapt to varying computing resources available on the players’ machines and are able to achieve high detection accuracy. As demonstrated in a presentation on VACnet (GDC Festival of Gaming, 2020), over 80-95% of suspicious cases flagged by the neural network and sent to Overwatch resulted in confirmed bans, showing that the system rarely flags innocent players by mistake. However, unlike kernel drivers that can block known cheats the moment a player launches the game, server-side AI needs to gather a large enough sample of gameplay actions before it can produce a valid verdict that someone is cheating. Because of this delay, a cheater can still disrupt multiple matches before enough evidence builds up for a ban which depends on how advanced the cheat is.
+        </p>
+      </div>
+
+      <!-- Conclusion -->
+      <h3 id="Conclusion">Conclusion</h3>
+      <div id="Conclusion_InText">
+        <p>
+          This article is very relevant to me personally, as I have spent over 3,000 hours playing FPS games and reached the top 5 percent of European players on FACEIT in Counter-Strike 2. For me, giving up some system privacy for a fair and competitive environment was well worth it given the time I have invested in the game, but it is important to recognise that many players are just trying to have fun in fair matches without sacrificing the privacy and integrity of their personal computer’s memory. In the end, while kernel-level drivers stop standard software cheats, they invade the user's computer, introduce serious security vulnerabilities, and show rootkit-like properties, but they still fail to provide a complete solution against hardware-based DMA cheats. On the other hand, multi-tier server-side anti-cheat approaches extract data from game servers and utilise deep learning models to maintain competitive integrity while respecting user privacy. Still, they are not a perfect solution, and because behavioural bans take time to collect enough evidence, hundreds of matches are still ruined daily due to unfair advantages gained through software or hardware cheats.
+        </p>
+      </div>
+
+      <!-- References (Excluded from word count) -->
+      <h3 id="References">References</h3>
+      <div class="references">
+        <p>
+          Dorner, C. &amp; Klausner, L. D. (2024) ‘If It Looks Like a Rootkit and Deceives Like a Rootkit: A Critical Examination of Kernel-Level Anti-Cheat Systems’, in <i>International Conference on Availability, Reliability and Security (ARES)</i>. [Online]. 30 July 2024 New York, NY, USA: ACM. pp. 1–11. Available at: <a href="https://doi.org/10.1145/3664476.3670433">https://doi.org/10.1145/3664476.3670433</a> (Accessed: 24 October 2026)
+        </p>
+        <p>
+          GDC Festival of Gaming (2020) <i>Robocalypse Now: Using Deep Learning to Combat Cheating in Counter-Strike: Global Offensive</i>. Available at: <a href="https://www.youtube.com/watch?v=kTiP0zKF9bc">https://www.youtube.com/watch?v=kTiP0zKF9bc</a> (Accessed: 24 October 2026)
+        </p>
+        <p>
+          Kelly Ma. (2025). A New Multi-Tier Anti-Cheat Approach in Online First Person Shooter (FPS) Games. <i>National High School Journal of Science</i>. Available at: <a href="https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/">https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/</a> (Accessed: 25 October 2026)
+        </p>
+        <p>
+          Pears, R. &amp; Shields, G. J. (2022) <i>Cite them right : the essential referencing guide</i>. 12th edition. London: Bloomsbury Academic. (Accessed: 24 October 2026)
+        </p>
+      </div>
+
+      <!-- //////////////////////////////////////////////////////////////////////////////// -->
+      <!-- /////////////////////// Word Count & Timestamp Footer ////////////////////////// -->
+      <!-- //////////////////////////////////////////////////////////////////////////////// -->
+      <div class="w3-panel w3-light-grey w3-padding-16" style="margin-top: 35px; text-align: center;">
+        <p id="totalWordCount" style="text-align: center; font-weight: bold; margin-bottom: 6px;"></p>
+        <div id="last-updated" style="font-size: 14px; color: #4a5568; margin-bottom: 10px;">Loading last update time...</div>
+        <button onclick="verifyLastUpdatedTime()" class="verify-btn w3-button">
+          Verify Last Modified Time
+        </button>
+      </div>
     </div>
-
-    <!-- Conclusion -->
-    <h3 id="Conclusion">Conclusion</h3>
-    <div id="Conclusion_InText">
-      <p>
-        This article is very relevant to me personally, as I have spent over 3,000 hours playing FPS games and reached the top 5 percent of European players on FACEIT in Counter-Strike 2. For me, giving up some system privacy for a fair and competitive environment was well worth it given the time I have invested in the game, but it is important to recognise that many players are just trying to have fun in fair matches without sacrificing the privacy and integrity of their personal computer’s memory. In the end, while kernel-level drivers stop standard software cheats, they invade the user's computer, introduce serious security vulnerabilities, and show rootkit-like properties, but they still fail to provide a complete solution against hardware-based DMA cheats. On the other hand, multi-tier server-side anti-cheat approaches extract data from game servers and utilise deep learning models to maintain competitive integrity while respecting user privacy. Still, they are not a perfect solution, and because behavioural bans take time to collect enough evidence, hundreds of matches are still ruined daily due to unfair advantages gained through software or hardware cheats.
-      </p>
-    </div>
-
-    <!-- References (Excluded from word count) -->
-    <hr>
-    <h3 id="References">References</h3>
-    <p>
-      Dorner, C. &amp; Klausner, L. D. (2024) ‘If It Looks Like a Rootkit and Deceives Like a Rootkit: A Critical Examination of Kernel-Level Anti-Cheat Systems’, in <i>International Conference on Availability, Reliability and Security (ARES)</i>. [Online]. 30 July 2024 New York, NY, USA: ACM. pp. 1–11. Available at: <a href="https://doi.org/10.1145/3664476.3670433">https://doi.org/10.1145/3664476.3670433</a> (Accessed: 24 October 2026)
-    </p>
-    <p>
-      GDC Festival of Gaming (2020) <i>Robocalypse Now: Using Deep Learning to Combat Cheating in Counter-Strike: Global Offensive</i>. Available at: <a href="https://www.youtube.com/watch?v=kTiP0zKF9bc">https://www.youtube.com/watch?v=kTiP0zKF9bc</a> (Accessed: 24 October 2026)
-    </p>
-    <p>
-      Kelly Ma. (2025). A New Multi-Tier Anti-Cheat Approach in Online First Person Shooter (FPS) Games. <i>National High School Journal of Science</i>. Available at: <a href="https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/">https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/</a> (Accessed: 25 October 2026)
-    </p>
-    <p>
-      Pears, R. &amp; Shields, G. J. (2022) <i>Cite them right : the essential referencing guide</i>. 12th edition. London: Bloomsbury Academic. (Accessed: 24 October 2026)
-    </p>
-    <hr>
-
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <p id="totalWordCount"></p>
-
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <div id="last-updated">Loading last update time...</div>
-    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-      Verify Last Modified Time
-    </button>
 
     <script>
       // 1. Google Chart
@@ -197,9 +324,10 @@
 
         var options = {
           title: 'Table 1: Rootkit Characteristics Comparison (Dorner & Klausner, 2024)',
+          titleTextStyle: { color: '#1b365d', fontSize: 15 },
           hAxis: { title: 'Anti-Cheat / Reference System' },
           vAxis: { title: 'Rootkit Traits Score (Max 7)', minValue: 0, maxValue: 7 },
-          colors: ['#3366cc'],
+          colors: ['#1b365d'],
           legend: 'none'
         };
 
