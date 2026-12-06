@@ -67,6 +67,7 @@
 
       ul {
         margin-bottom: 22px;
+        padding-left: 24px;
       }
 
       hr {
@@ -132,11 +133,17 @@
         margin: 30px 0;
       }
 
-      /* Reference list spacing */
+      #chart_div {
+        width: 100%;
+        height: 440px;
+      }
+
+      /* Reference list spacing and URL wrapping */
       .references p {
         font-size: 17px;
         line-height: 1.6;
         color: #4a5568;
+        word-wrap: break-word;
       }
 
       /* Verification button styling */
@@ -155,6 +162,75 @@
 
       .mySlides {
         display: none;
+      }
+
+      /* Responsive adjustments for mobile phones */
+      @media screen and (max-width: 768px) {
+        .article-container {
+          width: 96%;
+          margin: 12px auto;
+          padding: 20px 16px;
+        }
+
+        h1 {
+          font-size: 22px;
+          margin-top: 16px;
+        }
+
+        h2 {
+          font-size: 17px;
+        }
+
+        .paper-title {
+          font-size: 23px;
+        }
+
+        h3 {
+          font-size: 20px;
+          margin-top: 28px;
+          margin-bottom: 12px;
+        }
+
+        p, li {
+          font-size: 16px;
+          line-height: 1.6;
+          margin-bottom: 14px;
+        }
+
+        .abstract-box {
+          padding: 14px 16px;
+          margin: 16px 0;
+        }
+
+        table.toc-table {
+          width: 100%;
+        }
+
+        table.toc-table th h3 {
+          font-size: 18px;
+        }
+
+        table {
+          font-size: 14px;
+          margin: 16px 0;
+        }
+
+        td, th {
+          padding: 8px 10px;
+        }
+
+        .chart-box {
+          padding: 8px;
+          margin: 20px 0;
+        }
+
+        #chart_div {
+          height: 300px;
+        }
+
+        .references p {
+          font-size: 14px;
+        }
       }
     </style>
   </head>
@@ -222,7 +298,7 @@
 
       <!-- Google Chart (Visualising Dorner & Klausner, 2024, Table 1) -->
       <div class="chart-box">
-        <div id="chart_div" style="width: 100%; height: 440px;"></div>
+        <div id="chart_div"></div>
       </div>
 
       <div id="Analysis_InText_2">
@@ -234,36 +310,38 @@
         </p>
 
         <p style="margin-bottom: 8px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
-        <table>
-          <tr>
-            <th>Layer</th>
-            <th>Where it runs</th>
-            <th>Method</th>
-            <th>Input</th>
-            <th>Output</th>
-          </tr>
-          <tr>
-            <td><b>Tier 1</b></td>
-            <td>Client’s computer</td>
-            <td>Lightweight deep learning algorithm</td>
-            <td>Live game session data log</td>
-            <td>Any suspicion forwards the case data to the next tier.</td>
-          </tr>
-          <tr>
-            <td><b>Tier 2</b></td>
-            <td>Developer’s remote server</td>
-            <td>Heavy deep learning algorithm</td>
-            <td>Activity log from suspicious session, match replay file and account background.</td>
-            <td>More detailed analysis to accurately confirm cheating</td>
-          </tr>
-          <tr>
-            <td><b>Tier 3</b></td>
-            <td>Developer authorised human review on their client</td>
-            <td>Expert or Community Jury e.g. Overwatch or developer</td>
-            <td>Match replay of cases with low trust scores from tier 2 analysis</td>
-            <td>Final decision</td>
-          </tr>
-        </table>
+        <div class="w3-responsive">
+          <table>
+            <tr>
+              <th>Layer</th>
+              <th>Where it runs</th>
+              <th>Method</th>
+              <th>Input</th>
+              <th>Output</th>
+            </tr>
+            <tr>
+              <td><b>Tier 1</b></td>
+              <td>Client’s computer</td>
+              <td>Lightweight deep learning algorithm</td>
+              <td>Live game session data log</td>
+              <td>Any suspicion forwards the case data to the next tier.</td>
+            </tr>
+            <tr>
+              <td><b>Tier 2</b></td>
+              <td>Developer’s remote server</td>
+              <td>Heavy deep learning algorithm</td>
+              <td>Activity log from suspicious session, match replay file and account background.</td>
+              <td>More detailed analysis to accurately confirm cheating</td>
+            </tr>
+            <tr>
+              <td><b>Tier 3</b></td>
+              <td>Developer authorised human review on their client</td>
+              <td>Expert or Community Jury e.g. Overwatch or developer</td>
+              <td>Match replay of cases with low trust scores from tier 2 analysis</td>
+              <td>Final decision</td>
+            </tr>
+          </table>
+        </div>
 
         <p>
           By running heavy AI models on company servers rather than player computers, developers don’t have to adapt to varying computing resources available on the players’ machines and are able to achieve high detection accuracy. As demonstrated in a presentation on VACnet (GDC Festival of Gaming, 2020), over 80-95% of suspicious cases flagged by the neural network and sent to Overwatch resulted in confirmed bans, showing that the system rarely flags innocent players by mistake. However, unlike kernel drivers that can block known cheats the moment a player launches the game, server-side AI needs to gather a large enough sample of gameplay actions before it can produce a valid verdict that someone is cheating. Because of this delay, a cheater can still disrupt multiple matches before enough evidence builds up for a ban which depends on how advanced the cheat is.
@@ -313,6 +391,7 @@
       google.charts.setOnLoadCallback(drawChart);
 
       function drawChart() {
+        var isMobile = window.innerWidth <= 768;
         var data = new google.visualization.DataTable();
         data.addColumn('string', 'System');
         data.addColumn('number', 'Rootkit Traits Score (out of 7)');
@@ -327,18 +406,18 @@
 
         var options = {
           title: 'Table 1: Rootkit Characteristics Comparison (Dorner & Klausner, 2024)',
-          titleTextStyle: { color: '#1b365d', fontSize: 18 },
+          titleTextStyle: { color: '#1b365d', fontSize: isMobile ? 14 : 18 },
           hAxis: {
             title: 'Anti-Cheat / Reference System',
-            titleTextStyle: { fontSize: 16 },
-            textStyle: { fontSize: 15 }
+            titleTextStyle: { fontSize: isMobile ? 12 : 16 },
+            textStyle: { fontSize: isMobile ? 11 : 15 }
           },
           vAxis: {
             title: 'Rootkit Traits Score (Max 7)',
             minValue: 0,
             maxValue: 7,
-            titleTextStyle: { fontSize: 16 },
-            textStyle: { fontSize: 15 }
+            titleTextStyle: { fontSize: isMobile ? 12 : 16 },
+            textStyle: { fontSize: isMobile ? 11 : 15 }
           },
           colors: ['#1b365d'],
           legend: 'none'
@@ -347,6 +426,8 @@
         var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
         chart.draw(data, options);
       }
+
+      window.addEventListener('resize', drawChart);
 
       // 2. Last Modified Time
       async function getLastUpdatedTime() {
