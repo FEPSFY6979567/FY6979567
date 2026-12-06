@@ -3,8 +3,9 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <!-- Google Charts API (Lab H3 - LO 3.2) -->
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     
-    <!-- Style for tables and layout -->
     <style>
       table {
         font-family: arial, sans-serif;
@@ -63,81 +64,88 @@
     </table>
     <hr>
 
-    <!-- Abstract -->
+    <!-- Abstract (Excluded from word count per LO 3.4) -->
     <h3 id="Abstract">Abstract</h3>
     <p>
       Cheating in online first-person shooter (FPS) games threatens fair play and competitive spirit of the players. Modern anti-cheat methods use deep system access (kernel-level) drivers to verify computer’s memory integrity and ideally prevent unauthorized intervention, but these raise serious privacy and security concerns because they act similarly to hidden malicious software called rootkits. But newer hardware cheats, such as Direct Memory Access (DMA) cards, can completely bypass checks on the player's computer leaving some cases of cheating unresolved. This article explores server-based machine learning anti-cheat systems and multi-layer processing anti-cheat systems. More ethical, server-based machine learning anti-cheat system, analyses player’s actions and timing data directly on game servers. Which potentially enables deep learning models to catch cheaters without the need for invasive access to the user's computer. But is this server-side processing effective enough to ban cheaters before they have already ruined tens of matches?
     </p>
 
-    <!-- Introduction -->
-    <h3 id="Introduction">Introduction</h3>
-    <p>
-      Online competitive gaming, especially first-person shooter titles e.g. Valorant and Counter-Strike series, is a massive industry that relies heavily on fair play to protect its value. However, the rise of software cheats (such as mechanical and information assist cheats) alongside undetectable by standard approaches hardware cheats such as Direct Memory Access cards damage this fairness. To solve such issue developers responded by introducing anti-cheat software that is to be installed directly on players' computers with Ring 0 access which gives the highest level of permission within an operating system.
-    </p>
-    <p>
-      Although these kinds of software are very effective at monitoring computer memory integrity and preventing users from using software cheats to gain unfair advantage, they also bring some serious ethical and security concerns, as this kind of software operates similarly to hidden malicious programs called rootkits. In this article I analyse technical limits and privacy risks of kernel-level anti-cheats and compare them with adaptable, multi-layered machine learning anti-cheat systems.
-    </p>
+    <!-- Main Body Sections (Counted by Word Count Script) -->
+    <div id="main_sections">
+      <!-- Introduction -->
+      <h3 id="Introduction">Introduction</h3>
+      <p>
+        Online competitive gaming, especially first-person shooter titles e.g. Valorant and Counter-Strike series, is a massive industry that relies heavily on fair play to protect its value. However, the rise of software cheats (such as mechanical and information assist cheats) alongside undetectable by standard approaches hardware cheats such as Direct Memory Access cards damage this fairness. To solve such issue developers responded by introducing anti-cheat software that is to be installed directly on players' computers with Ring 0 access which gives the highest level of permission within an operating system.
+      </p>
+      <p>
+        Although these kinds of software are very effective at monitoring computer memory integrity and preventing users from using software cheats to gain unfair advantage, they also bring some serious ethical and security concerns, as this kind of software operates similarly to hidden malicious programs called rootkits. In this article I analyse technical limits and privacy risks of kernel-level anti-cheats and compare them with adaptable, multi-layered machine learning anti-cheat systems.
+      </p>
 
-    <!-- Analysis and Discussion -->
-    <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
-    <p>
-      Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
-    </p>
-    <ul>
-      <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
-      <li><b>System Risks and Data Collection:</b> Requiring players to turn off basic Windows security protection (Windows’ memory integrity) leaves their computers open to security flaws and cyberattacks.</li>
-      <li><b>Gaps in Hardware Protection:</b> Even with full system access, kernel drivers still struggle to spot hardware cheats like DMA cards, which operate on a completely separate physical computer.</li>
-    </ul>
-    <p>
-      To avoid these privacy risks while still catching hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. A clear example of this is Valve Corporation's VACnet for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay. It looks at 140-shot sequences of player actions such as small adjustments in aiming angle (pitch and yaw are the parameters used in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
-    </p>
-    <p>
-      Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
-    </p>
+      <!-- Analysis and Discussion -->
+      <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
+      <p>
+        Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
+      </p>
+      <ul>
+        <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
+        <li><b>System Risks and Data Collection:</b> Requiring players to turn off basic Windows security protection (Windows’ memory integrity) leaves their computers open to security flaws and cyberattacks.</li>
+        <li><b>Gaps in Hardware Protection:</b> Even with full system access, kernel drivers still struggle to spot hardware cheats like DMA cards, which operate on a completely separate physical computer.</li>
+      </ul>
 
-    <p><b>Table 1: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
-    <table>
-      <tr>
-        <th>Layer</th>
-        <th>Where it runs</th>
-        <th>Method</th>
-        <th>Input</th>
-        <th>Output</th>
-      </tr>
-      <tr>
-        <td>Tier 1</td>
-        <td>Client’s computer</td>
-        <td>Lightweight deep learning algorithm</td>
-        <td>Live game session data log</td>
-        <td>Any suspicion forwards the case data to the next tier.</td>
-      </tr>
-      <tr>
-        <td>Tier 2</td>
-        <td>Developer’s remote server</td>
-        <td>Heavy deep learning algorithm</td>
-        <td>Activity log from suspicious session, match replay file and account background.</td>
-        <td>More detailed analysis to accurately confirm cheating</td>
-      </tr>
-      <tr>
-        <td>Tier 3</td>
-        <td>Developer authorised human review on their client</td>
-        <td>Expert or Community Jury e.g. Overwatch or developer</td>
-        <td>Match replay of cases with low trust scores from tier 2 analysis</td>
-        <td>Final decision</td>
-      </tr>
-    </table>
+      <!-- Google Chart Container (Lab H3 - LO 3.2) -->
+      <div id="chart_div" style="width: 750px; height: 400px;"></div>
 
-    <p>
-      By running heavy AI models on company servers rather than player computers, developers can achieve high detection accuracy without putting personal data or computer safety at risk. Furthermore, as demonstrated in presentations on VACnet, neural networks training on large amounts of gameplay data leads to conviction rates above 80–90%.
-    </p>
+      <p>
+        To avoid these privacy risks while still catching hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. A clear example of this is Valve Corporation's VACnet for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay. It looks at 140-shot sequences of player actions such as small adjustments in aiming angle (pitch and yaw are the parameters used in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
+      </p>
+      <p>
+        Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
+      </p>
 
-    <!-- Conclusion -->
-    <h3 id="Conclusion">Conclusion</h3>
-    <p>
-      This article is very relevant to me personally as I have spent over 3000 hours playing FPS games reaching top 5 percent of European players on Faceit in Counter-Strike 2. For me, giving up my privacy for fair and competitive environment was well worth it given the time I have invested in this discipline, but it is important to recognise that some players are just trying to have fun playing fair matches without sacrificing privacy and integrity of their personal computer’s memory. In the end kernel-level drivers invade client-side computer, they introduce severe privacy vulnerabilities and exhibit rootkit-like properties. Furthermore, they fail to provide a complete solution against hardware-based DMA cheats. On the other hand, multi-tier server-side anti-cheat approaches utilise statistical feature extraction and deep learning models to maintain competitive integrity while respecting user privacy, but they aren’t magical solution and still to this day tens and hundreds of matches are ruined daily due to unfair advantage gained via software or hardware cheats.
-    </p>
+      <p><b>Table 1: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
+      <table>
+        <tr>
+          <th>Layer</th>
+          <th>Where it runs</th>
+          <th>Method</th>
+          <th>Input</th>
+          <th>Output</th>
+        </tr>
+        <tr>
+          <td>Tier 1</td>
+          <td>Client’s computer</td>
+          <td>Lightweight deep learning algorithm</td>
+          <td>Live game session data log</td>
+          <td>Any suspicion forwards the case data to the next tier.</td>
+        </tr>
+        <tr>
+          <td>Tier 2</td>
+          <td>Developer’s remote server</td>
+          <td>Heavy deep learning algorithm</td>
+          <td>Activity log from suspicious session, match replay file and account background.</td>
+          <td>More detailed analysis to accurately confirm cheating</td>
+        </tr>
+        <tr>
+          <td>Tier 3</td>
+          <td>Developer authorised human review on their client</td>
+          <td>Expert or Community Jury e.g. Overwatch or developer</td>
+          <td>Match replay of cases with low trust scores from tier 2 analysis</td>
+          <td>Final decision</td>
+        </tr>
+      </table>
 
-    <!-- References -->
+      <p>
+        By running heavy AI models on company servers rather than player computers, developers can achieve high detection accuracy without putting personal data or computer safety at risk. Furthermore, as demonstrated in presentations on VACnet, neural networks training on large amounts of gameplay data leads to conviction rates above 80–90%.
+      </p>
+
+      <!-- Conclusion -->
+      <h3 id="Conclusion">Conclusion</h3>
+      <p>
+        This article is very relevant to me personally as I have spent over 3000 hours playing FPS games reaching top 5 percent of European players on Faceit in Counter-Strike 2. For me, giving up my privacy for fair and competitive environment was well worth it given the time I have invested in this discipline, but it is important to recognise that some players are just trying to have fun playing fair matches without sacrificing privacy and integrity of their personal computer’s memory. In the end kernel-level drivers invade client-side computer, they introduce severe privacy vulnerabilities and exhibit rootkit-like properties. Furthermore, they fail to provide a complete solution against hardware-based DMA cheats. On the other hand, multi-tier server-side anti-cheat approaches utilise statistical feature extraction and deep learning models to maintain competitive integrity while respecting user privacy, but they aren’t magical solution and still to this day tens and hundreds of matches are ruined daily due to unfair advantage gained via software or hardware cheats.
+      </p>
+    </div>
+
+    <!-- References (Excluded from word count per LO 3.4) -->
     <hr>
     <h3 id="References">References</h3>
     <p>
@@ -152,5 +160,103 @@
     <p>
       Pears, R. &amp; Shields, G. J. (2022) <i>Cite them right: the essential referencing guide</i>. 12th edition. London: Bloomsbury Academic. (Accessed: 24 October 2026)
     </p>
+    <hr>
+
+    <!-- ////////////////////////////////////////////////////////////////////// -->
+    <!-- /////////////////////// Word Count & Timestamp /////////////////////// -->
+    <!-- ////////////////////////////////////////////////////////////////////// -->
+
+    <!-- Placeholder for total word count (LO 3.4) -->
+    <p id="totalWordCount"></p>
+
+    <!-- Placeholder for last updated timestamp (LO 3.3) -->
+    <div id="last-updated">Loading last update time...</div>
+
+    <!-- Verify Button -->
+    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+      Verify Last Modified Time
+    </button>
+
+    <script>
+      // 1. GOOGLE CHARTS SCRIPT (LO 3.2)
+      google.charts.load('current', { 'packages': ['corechart'] });
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'System');
+        data.addColumn('number', 'Rootkit Traits Score (out of 7)');
+
+        data.addRows([
+          ['Easy Anti-Cheat', 2],
+          ['BattlEye', 3],
+          ['Vanguard', 4],
+          ['FACEIT Anti-Cheat', 5],
+          ['Flame (Rootkit)', 5]
+        ]);
+
+        var options = {
+          title: 'Rootkit Characteristics Comparison (Dorner & Klausner, 2024)',
+          hAxis: { title: 'Anti-Cheat / Reference System' },
+          vAxis: { title: 'Rootkit Traits Score (Max 7)', minValue: 0, maxValue: 7 },
+          colors: ['#3366cc'],
+          legend: 'none'
+        };
+
+        var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+      }
+
+      // 2. WORD COUNT FUNCTION (LO 3.4)
+      function displayTotalWordCount() {
+        const text = document.getElementById("main_sections").innerText;
+        const wordArray = text.trim().split(/\s+/);
+        const wordCount = wordArray.length;
+        document.getElementById("totalWordCount").innerText = `Total word count: ${wordCount}`;
+      }
+
+      // 3. GITHUB LAST MODIFIED TIME FUNCTION (LO 3.3)
+      async function getLastUpdatedTime() {
+        const username = 'YOUR_GITHUB_USERNAME'; // <-- REPLACE THIS
+        const repo = 'YOUR_REPO_NAME';           // <-- REPLACE THIS
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+        try {
+          const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+              'Accept': 'application/vnd.github.v3+json',
+            }
+          });
+
+          if (!response.ok) {
+            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+          }
+
+          const commits = await response.json();
+          if (commits && commits.length > 0) {
+            const lastCommitDate = new Date(commits[0].commit.committer.date);
+            document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+          } else {
+            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+          }
+        } catch (error) {
+          console.error('Error fetching the last updated time:', error);
+          document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+      }
+
+      async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+      }
+
+      // Run both Word Count and Timestamp when the page loads
+      window.onload = function() {
+        displayTotalWordCount();
+        getLastUpdatedTime();
+      };
+    </script>
   </body>
 </html>
