@@ -7,6 +7,10 @@
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     
     <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
       /* Page background and base typography */
       body {
         background-color: #f0f2f5;
@@ -138,12 +142,27 @@
         height: 440px;
       }
 
-      /* Reference list spacing and URL wrapping */
+      /* Reference list spacing, URL wrapping, and active target highlight */
       .references p {
         font-size: 17px;
         line-height: 1.6;
         color: #4a5568;
         word-wrap: break-word;
+      }
+
+      .references p:target {
+        background-color: #edf2f7;
+        padding: 6px 10px;
+      }
+
+      /* Presentation video player */
+      .presentation-video {
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        display: block;
+        margin: 24px auto;
+        border: 1px solid #cbd5e0;
       }
 
       /* Verification button styling */
@@ -290,7 +309,7 @@
       <h3 id="Analysis">Architectural Comparison and Privacy Trade-Offs</h3>
       <div id="Analysis_InText_1">
         <p>
-          Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by Dorner and Klausner (2024, p. 10), these systems act very similarly to hidden malicious software (rootkits) across several areas:
+          Anti-cheat systems differ greatly in how much control they need over a computer, what types of cheats they have the ability to detect, and how much they affect user privacy. Programs like Riot Games' Vanguard and FACEIT Anti-Cheat run deep inside the computer system as kernel drivers that turn on as soon as the computer boots up. As shown by <a href="#ref-dorner">Dorner and Klausner (2024, p. 10)</a>, these systems act very similarly to hidden malicious software (rootkits) across several areas:
         </p>
         <ul>
           <li><b>Stealth and Boot Time Execution:</b> Because the anti-cheat starts before the main operating system fully loads, it takes total control over system functions and cannot be monitored by regular user software.</li>
@@ -309,10 +328,10 @@
           To avoid these privacy risks and to gain ability to detect hardware cheats, a different approach was needed that focuses on analysing player actions directly on remote game servers. An example of this is Valve Corporation's Valve Anti-Cheat Network (VACnet) for Counter-Strike: Global Offensive. Instead of scanning private computer files, VACnet collects timing and action data from gameplay on the server. It looks at 140-shot sequences of player actions, such as small adjustments in vertical and horizontal aiming angles (pitch and yaw in Valve’s Source game engine), and distance to the target to calculate how likely it is that a player is cheating. Any suspicious cases are then sent to "Overwatch," a community jury review system where experienced players watch the clips and vote on a verdict. This human feedback is sent back into the system to retrain and improve the AI models over time.
         </p>
         <p>
-          Building on this approach, Ma (2025, pp. 2–3) proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
+          Building on this approach, <a href="#ref-ma">Ma (2025, pp. 2–3)</a> proposed a multi-layered security setup that splits the workload between the player's computer, remote servers, and human reviewers:
         </p>
 
-        <p style="margin-bottom: 8px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from Ma, 2025, pp. 2–3).</b></p>
+        <p style="margin-bottom: 8px;"><b>Table 2: Multi-Tier Anti-Cheat Framework Summary (Adapted from <a href="#ref-ma">Ma, 2025, pp. 2–3</a>).</b></p>
         <div class="w3-responsive">
           <table>
             <tr>
@@ -347,7 +366,7 @@
         </div>
 
         <p>
-          By running heavy AI models on company servers rather than player computers, developers don’t have to adapt to varying computing resources available on the players’ machines and are able to achieve high detection accuracy. As demonstrated in a presentation on VACnet (GDC Festival of Gaming, 2020), over 80-95% of suspicious cases flagged by the neural network and sent to Overwatch resulted in confirmed bans, showing that the system rarely flags innocent players by mistake. However, unlike kernel drivers that can block known cheats the moment a player launches the game, server-side AI needs to gather a large enough sample of gameplay actions before it can produce a valid verdict that someone is cheating. Because of this delay, a cheater can still disrupt multiple matches before enough evidence builds up for a ban which depends on how advanced the cheat is.
+          By running heavy AI models on company servers rather than player computers, developers don’t have to adapt to varying computing resources available on the players’ machines and are able to achieve high detection accuracy. As demonstrated in a presentation on VACnet (<a href="#ref-gdc">GDC Festival of Gaming, 2020</a>), over 80-95% of suspicious cases flagged by the neural network and sent to Overwatch resulted in confirmed bans, showing that the system rarely flags innocent players by mistake. However, unlike kernel drivers that can block known cheats the moment a player launches the game, server-side AI needs to gather a large enough sample of gameplay actions before it can produce a valid verdict that someone is cheating. Because of this delay, a cheater can still disrupt multiple matches before enough evidence builds up for a ban which depends on how advanced the cheat is.
         </p>
       </div>
 
@@ -362,27 +381,27 @@
       <!-- References (Excluded from word count) -->
       <h3 id="References">References</h3>
       <div class="references">
-        <p>
+        <p id="ref-dorner">
           Dorner, C. &amp; Klausner, L. D. (2024) ‘If It Looks Like a Rootkit and Deceives Like a Rootkit: A Critical Examination of Kernel-Level Anti-Cheat Systems’, in <i>International Conference on Availability, Reliability and Security (ARES)</i>. [Online]. 30 July 2024 New York, NY, USA: ACM. pp. 1–11. Available at: <a href="https://doi.org/10.1145/3664476.3670433">https://doi.org/10.1145/3664476.3670433</a> (Accessed: 24 October 2026)
         </p>
-        <p>
+        <p id="ref-gdc">
           GDC Festival of Gaming (2020) <i>Robocalypse Now: Using Deep Learning to Combat Cheating in Counter-Strike: Global Offensive</i>. Available at: <a href="https://www.youtube.com/watch?v=kTiP0zKF9bc">https://www.youtube.com/watch?v=kTiP0zKF9bc</a> (Accessed: 24 October 2026)
         </p>
-        <p>
+        <p id="ref-ma">
           Kelly Ma. (2025). A New Multi-Tier Anti-Cheat Approach in Online First Person Shooter (FPS) Games. <i>National High School Journal of Science</i>. Available at: <a href="https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/">https://nhsjs.com/2025/a-new-multi-tier-anti-cheat-approach-in-online-first-person-shooter-fps-games/</a> (Accessed: 25 October 2026)
         </p>
-        <p>
+        <p id="ref-pears">
           Pears, R. &amp; Shields, G. J. (2022) <i>Cite them right : the essential referencing guide</i>. 12th edition. London: Bloomsbury Academic. (Accessed: 24 October 2026)
         </p>
       </div>
-      
+
       <!-- Narrated Presentation (Lab H4) -->
       <h3 id="Presentation">Presentation</h3>
-      <video controls style="width: 100%; max-width: 900px; height: auto; display: block; margin: 24px auto; border: 1px solid #cbd5e0;">
-        <source src="narratedppt.mp4" type="video/mp4">
+      <video controls class="presentation-video">
+        <source src="presentation.mp4" type="video/mp4">
         Your browser does not support the HTML5 video tag.
       </video>
-      
+
       <!-- //////////////////////////////////////////////////////////////////////////////// -->
       <!-- /////////////////////// Word Count & Timestamp Footer ////////////////////////// -->
       <!-- //////////////////////////////////////////////////////////////////////////////// -->
